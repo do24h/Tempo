@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.ToDoApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#E57373</item>
+        <item name="colorOutline">#E57373</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorSurface">#0B0B0B</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+
+        <item name="colorOutlineVariant">#E57373</item>
+    </style>
+
+    <style name="ShapeAppearance.Overlay.Rounded" parent="">
+        <item name="cornerSize">15dp</item>
+        <item name="cornerFamily">rounded</item>
+    </style>
+    <style name="Theme.ToDoApp.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

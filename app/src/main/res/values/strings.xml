@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ToDoApp</string>
+    <string name="add_task">Nouvelle Tâche</string>
+    <string name="hint_titre">Titre</string>
+    <string name="hint_description">Description</string>
+    <string name="label_categorie">Catégorie</string>
+    <string name="label_priorite">Priorité</string>
+    <string name="btn_cancel">ANNULER</string>
+    <string name="btn_save">ENREGISTRER</string>
+    <string name="filter_all">Tout</string>
+    <string name="filter_work">Travail</string>
+    <string name="filter_personal">Personnel</string>
+    <string name="filter_school">École</string>
+    <string name="task_default_title">Ma tâche</string>
+    <string name="category_personal">Personnel</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="desc_delete_icon">Supprimer la tâche</string>
+    <string name="desc_check_task">Cocher la tâche</string>
+</resources>
