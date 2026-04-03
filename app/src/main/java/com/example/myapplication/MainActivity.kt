@@ -78,19 +78,22 @@ class MainActivity : AppCompatActivity(), TaskListContract.View {
         presenter.chargerTaches()
     }
 //affiche une boite de dialogue de confirmation pour supprimer une tâche
-    private fun showDeleteDialog(task: Task) {
-        AlertDialog.Builder(this)
-            .setTitle("Supprimer")
-            .setMessage("Voulez-vous supprimer cette tâche ?")
-            .setPositiveButton("Oui") { _, _ ->
-                presenter.supprimerTache(task)
-            }
-            .setNegativeButton("Non") { _, _ ->
-                presenter.filtrerParCategorieEtStatut(currentCategory, currentStatus)
-            }
-            .setCancelable(false)
-            .show()
-    }
+private fun showDeleteDialog(task: Task) {
+    AlertDialog.Builder(
+        this,
+        com.google.android.material.R.style.ThemeOverlay_Material3_MaterialAlertDialog
+    )
+        .setTitle("Supprimer")
+        .setMessage("Voulez-vous supprimer cette tâche ?")
+        .setPositiveButton("Oui") { _, _ ->
+            presenter.supprimerTache(task)
+        }
+        .setNegativeButton("Non") { dialog, _ ->
+            dialog.dismiss()
+        }
+        .setCancelable(false)
+        .show()
+}
 //supression des tâches sur le swipe
     private fun setupSwipeToDelete() {
         val swipeHandler = object : ItemTouchHelper.SimpleCallback(
