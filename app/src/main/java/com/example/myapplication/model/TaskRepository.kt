@@ -9,7 +9,7 @@ class TaskRepository : TaskRepositoryInterface {
 //Liste stockant les tâches
     private val tasks = mutableListOf<Task>()
 
-    override fun getAll(): List<Task> = tasks
+    override fun getAll(): List<Task> = tasks.toList()
 //retourne de nouvelle tâches  a la liste
     override fun add(task: Task) {
         tasks.add(task)
