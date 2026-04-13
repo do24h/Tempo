@@ -64,9 +64,20 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
         }
 
         btnSave.setOnClickListener {
-            val selectedCategory = Category.valueOf(spinnerCategory.text.toString())
-            val selectedPriority = Priority.valueOf(spinnerPriority.text.toString())
+            val selectedCategory = Category.values()
+                .find { it.name == spinnerCategory.text.toString() }
 
+            val selectedPriority = Priority.values()
+                .find { it.name == spinnerPriority.text.toString() }
+
+            if (selectedCategory == null || selectedPriority == null) {
+                Toast.makeText(
+                    this,
+                    "Veuillez sélectionner une catégorie et une priorité",
+                    Toast.LENGTH_SHORT
+                ).show()
+                return@setOnClickListener
+            }
             presenter.sauvegarder(
                 taskId,
                 titre.text.toString(),
