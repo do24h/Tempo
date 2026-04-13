@@ -36,10 +36,12 @@ class TaskListPresenter(
         filtrerParCategorieEtStatut(null, isDone)
     }
 //filtrage des tâches par catégorie et statut
-    fun filtrerParCategorieEtStatut(category: Category?, isDone: Boolean?) {
-        var filtered = repo.getAll()
-        category?.let { filtered = filtered.filter { it.category == category } }
-        isDone?.let { filtered = filtered.filter { it.isDone == isDone } }
-        view.afficherTaches(filtered)
-    }
+override fun filtrerParCategorieEtStatut(category: Category?, isDone: Boolean?) {
+    var filtered = repo.getAll()
+
+    category?.let { filtered = filtered.filter { it.category == category } }
+    isDone?.let { filtered = filtered.filter { it.isDone == isDone } }
+
+    view.afficherTaches(filtered)
+}
 }

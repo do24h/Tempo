@@ -24,5 +24,7 @@ class TaskListContract {
         fun filtrerParCategorie(category: Category)
         //Filtrage des tâches par statut
         fun filtrerParStatut(isDone: Boolean)
+        //Filtrage des tâches par catégorie et statut
+        fun filtrerParCategorieEtStatut(category: Category?, isDone: Boolean?)
     }
 }

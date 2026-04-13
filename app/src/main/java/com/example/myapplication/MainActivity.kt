@@ -32,6 +32,7 @@ class MainActivity : AppCompatActivity(), TaskListContract.View {
     private lateinit var adapter: TaskAdapter
     private lateinit var repository: TaskRepositoryInterface
     private lateinit var fab: FloatingActionButton
+    private var lastWasEmpty = false
 //sauvegarde des filtres
     private var currentCategory: Category? = null
     private var currentStatus: Boolean? = null
@@ -150,12 +151,19 @@ private fun showDeleteDialog(task: Task) {
         }
     }
 //Mise a jour de la liste des tâches
-    override fun afficherTaches(tasks: List<Task>) {
-        if (tasks.isEmpty()) {
+    //message s'affiche une seule fois si la liste est vide
+override fun afficherTaches(tasks: List<Task>) {
+    adapter.setTasks(tasks)
+
+    if (tasks.isEmpty()) {
+        if (!lastWasEmpty) {
             Toast.makeText(this, "Aucune tâche trouvée", Toast.LENGTH_SHORT).show()
         }
-        adapter.setTasks(tasks)
+        lastWasEmpty = true
+    } else {
+        lastWasEmpty = false
     }
+}
 //Mise a jour de l'affichage
     override fun onResume() {
         super.onResume()
