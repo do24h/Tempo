@@ -39,18 +39,25 @@ class AddEditTaskPresenter(
                 dateCreation = System.currentTimeMillis()
             )
             repository.add(task)
-        } else {
-            //Mise à jour d'une tâche existante
-            val existing = repository.getAll().find { it.id == taskId }
-            existing?.let {
-                it.title = titre
-                it.description = description
-                it.category = categorie
-                it.priority = priorite
-                repository.update(it)
-            }
+            view.fermer()
+            return
         }
-        view.fermer()
+
+    val existing = repository.getAll().find { it.id == taskId }
+
+    if (existing == null) {
+        view.afficherErreur("Tâche introuvable")
+        return
+    }
+
+    existing.title = titre
+    existing.description = description
+    existing.category = categorie
+    existing.priority = priorite
+
+    repository.update(existing)
+
+    view.fermer()
     }
 //charge une tâche existante pour laffichage
     override fun chargerTask(taskId: String) {
