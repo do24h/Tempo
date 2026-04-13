@@ -20,10 +20,6 @@ class TaskListContract {
         fun supprimerTache(task: Task)
         //Changement du statut de complétion d'une tâche
         fun changerStatut(task: Task)
-        //Filtrage des tâches par catégorie
-        fun filtrerParCategorie(category: Category)
-        //Filtrage des tâches par statut
-        fun filtrerParStatut(isDone: Boolean)
         //Filtrage des tâches par catégorie et statut
         fun filtrerParCategorieEtStatut(category: Category?, isDone: Boolean?)
     }

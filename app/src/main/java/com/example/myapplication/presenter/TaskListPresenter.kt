@@ -27,14 +27,7 @@ class TaskListPresenter(
         repo.update(task)
         chargerTaches()
     }
-//filtrage des tâches par catégorie
-    override fun filtrerParCategorie(category: Category) {
-        filtrerParCategorieEtStatut(category, null)
-    }
-//filtrage des tâches par statut
-    override fun filtrerParStatut(isDone: Boolean) {
-        filtrerParCategorieEtStatut(null, isDone)
-    }
+
 //filtrage des tâches par catégorie et statut
 override fun filtrerParCategorieEtStatut(category: Category?, isDone: Boolean?) {
     var filtered = repo.getAll()
