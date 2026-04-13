@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapplication.MainActivity
 
 /*
 * Activivte Splash affiche au demarage de lapplication
@@ -14,15 +13,28 @@ import com.example.myapplication.MainActivity
 */
 @SuppressLint("CustomSplashScreen")
 class SplashActivity : AppCompatActivity() {
+    private val handler = Handler(Looper.getMainLooper())
+    private var isActive = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //affichage de l'ecran de demarrage de slash
         setContentView(R.layout.activity_splash)
 //attente 3secondes avant changement d'ecran
-        Handler(Looper.getMainLooper()).postDelayed({
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
+        handler.postDelayed({
+            //verifie si l'activité est toujours active
+            if (isActive) {
+                startActivity(Intent(this, MainActivity::class.java))
+                finish()//ferme le splash screen
+            }
         }, 3000)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        //indique que l'activite n'est plus active
+        isActive = false
+        //suprimme les callbacks en attente
+        handler.removeCallbacksAndMessages(null)
     }
 }
