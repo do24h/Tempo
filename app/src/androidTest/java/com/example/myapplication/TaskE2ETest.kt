@@ -35,6 +35,7 @@ class TaskE2ETest {
         //verification que lutilisateur ne peut pas creer une tache sans titre
         onView(withId(R.id.fab)).perform(click())
         onView(withId(R.id.btnSave)).perform(click())
-        onView(withId(R.id.btnSave)).check(matches(isDisplayed()))
+        onView(withText("Le titre ne peut pas être vide"))
+            .check(matches(isDisplayed()))
     }
 }

@@ -58,27 +58,16 @@ class TaskListPresenterTest {
             assertEquals(3, view.tachesAffichees?.size)
         }
 
-        @Test
-        fun `filtrerParCategorie doit retourner uniquement les taches de la bonne categorie`() {
-            //verifie que la liste des taches est bien filtrée par categorie
-            presenter.filtrerParCategorie(Category.WORK)
+    @Test
+    fun `filtrerParCategorieEtStatut doit filtrer correctement`() {
+        presenter.filtrerParCategorieEtStatut(Category.WORK, true)
 
-            assertEquals(2, view.tachesAffichees?.size)
-            view.tachesAffichees?.forEach {
-                assertEquals(Category.WORK, it.category)
-            }
+        assertEquals(1, view.tachesAffichees?.size)
+        view.tachesAffichees?.forEach {
+            assertEquals(Category.WORK, it.category)
+            assertTrue(it.isDone)
         }
-
-        @Test
-        fun `filtrerParStatut doit retourner uniquement les taches completees`() {
-            //verifie que la liste des taches est bien filtrée par statut
-            presenter.filtrerParStatut(true)
-
-            assertEquals(2, view.tachesAffichees?.size)
-            view.tachesAffichees?.forEach {
-                assertTrue(it.isDone)
-            }
-        }
+    }
 
 
         class FakeListView : TaskListContract.View {
