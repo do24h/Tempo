@@ -16,7 +16,7 @@ interface AddEditTaskContract {
         //Affichage des details de la tache
         fun afficherTask(task: Task)
     }
-//
+//Interface du presenter
     interface Presenter {
         fun sauvegarder(
             taskId: String?,

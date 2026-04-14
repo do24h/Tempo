@@ -38,4 +38,19 @@ class TaskE2ETest {
         onView(withText("Le titre ne peut pas être vide"))
             .check(matches(isDisplayed()))
     }
+    @Test
+    fun testParcoursComplet() {
+        onView(withId(R.id.fab)).perform(click())
+
+        onView(withId(R.id.titre)).perform(typeText("Test"), closeSoftKeyboard())
+        onView(withId(R.id.btnSave)).perform(click())
+
+        onView(withText("Test")).check(matches(isDisplayed()))
+
+        // cocher tâche
+        onView(withId(R.id.taskCheck)).perform(click())
+
+        // supprimer
+        onView(withId(R.id.btnDelete)).perform(click())
+    }
 }

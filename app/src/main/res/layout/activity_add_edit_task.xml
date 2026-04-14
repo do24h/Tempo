@@ -4,14 +4,14 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#424242"
+    android:background="@color/gray_dark"
     android:padding="16dp">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        app:cardBackgroundColor="#000000"
+        app:cardBackgroundColor="@color/black"
         app:cardCornerRadius="28dp"
         app:cardElevation="10dp">
 
@@ -31,7 +31,7 @@
                 android:textAllCaps="true"
                 android:gravity="center"
                 android:layout_marginBottom="32dp"
-                android:textColor="#FF0000"
+                android:textColor="@color/red_error"
                 android:letterSpacing="0.05"/>
 
             <!-- TITRE INPUT -->
@@ -41,14 +41,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/hint_titre"
-                app:boxStrokeColor="#E57373"
-                app:hintTextColor="#E57373">
+                app:boxStrokeColor="@color/red_light"
+                app:hintTextColor="@color/red_light">
+
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/titre"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -59,15 +60,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:hint="@string/hint_description"
-                app:boxStrokeColor="#E57373"
-                app:hintTextColor="#E57373">
+                app:boxStrokeColor="@color/red_light"
+                app:hintTextColor="@color/red_light">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/description"
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
                     android:gravity="top"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:inputType="textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -79,14 +80,14 @@
                 android:layout_marginBottom="16dp"
                 android:hint="@string/label_categorie"
                 app:endIconMode="dropdown_menu"
-                app:boxStrokeColor="#E57373"
-                app:hintTextColor="#E57373">
+                app:boxStrokeColor="@color/red_light"
+                app:hintTextColor="@color/red_light">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -98,14 +99,14 @@
                 android:layout_marginBottom="32dp"
                 android:hint="@string/label_priorite"
                 app:endIconMode="dropdown_menu"
-                app:boxStrokeColor="#E57373"
-                app:hintTextColor="#E57373">
+                app:boxStrokeColor="@color/red_light"
+                app:hintTextColor="@color/red_light">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerPriority"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -122,7 +123,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_cancel"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textStyle="bold" />
 
                 <View
@@ -135,8 +136,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_save"
-                    android:backgroundTint="#FF0000"
-                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/red_error"
+                    android:textColor="@color/white"
                     android:textStyle="bold"
                     android:paddingHorizontal="24dp"/>
             </LinearLayout>
