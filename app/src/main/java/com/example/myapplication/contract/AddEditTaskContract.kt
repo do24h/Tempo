@@ -4,13 +4,13 @@ import com.example.myapplication.model.Task
 import com.example.myapplication.model.Category
 import com.example.myapplication.model.Priority
 /*
-* definition de l'interface entre la vue et le presentateur
+* Definition de l'interface entre la vue et le presentateur
 * selon larchitecture MVP
 */
 interface AddEditTaskContract {
     interface View {
-        //affichage message d'erreur
-        fun afficherErreur(message: String)
+        //Affichage message d'erreur
+        fun afficherErreur(message: String,champ: String)
         //fermeture de l'ecran d'ajout/edit
         fun fermer()
         //Affichage des details de la tache
@@ -22,8 +22,8 @@ interface AddEditTaskContract {
             taskId: String?,
             titre: String,
             description: String,
-            categorie: Category,
-            priorite: Priority
+            categorie: Category?,
+            priorite: Priority?
         )
 //Charge une tâche existante pour modification
         fun chargerTask(taskId: String)

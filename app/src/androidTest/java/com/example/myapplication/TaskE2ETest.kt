@@ -22,7 +22,7 @@ class TaskE2ETest {
 
     @Test
     fun testCreerTacheEtVerifierPresence() {
-        //verification que lutilisateur peut cree une tache et apparait dans la liste
+        //verification que  l'utilisateur  peut cree une tache et apparait dans la liste
         onView(withId(R.id.fab)).perform(click())
         onView(withId(R.id.titre)).perform(typeText("Acheter du lait"), closeSoftKeyboard())
         onView(withId(R.id.description)).perform(typeText("2% de matières grasses"), closeSoftKeyboard())
@@ -32,7 +32,7 @@ class TaskE2ETest {
 
     @Test
     fun testEchecSauvegardeSiTitreVide() {
-        //verification que lutilisateur ne peut pas creer une tache sans titre
+        //verification que  l'utilisateur  ne peut pas creer une tache sans titre
         onView(withId(R.id.fab)).perform(click())
         onView(withId(R.id.btnSave)).perform(click())
         onView(withText("Le titre ne peut pas être vide"))
@@ -40,6 +40,7 @@ class TaskE2ETest {
     }
     @Test
     fun testParcoursComplet() {
+        //verfication que l'utilisateur peut creer une tache, la cocher, la supprimer
         onView(withId(R.id.fab)).perform(click())
 
         onView(withId(R.id.titre)).perform(typeText("Test"), closeSoftKeyboard())

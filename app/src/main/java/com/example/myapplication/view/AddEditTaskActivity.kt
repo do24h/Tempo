@@ -15,6 +15,7 @@ import com.example.myapplication.model.Priority
 import com.example.myapplication.model.Task
 import com.example.myapplication.model.TaskRepositoryInterface
 import com.example.myapplication.presenter.AddEditTaskPresenter
+import com.google.android.material.textfield.TextInputLayout
 
 class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
 
@@ -28,12 +29,24 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
     private lateinit var btnSave: Button
 
     private var taskId: String? = null
+    private lateinit var tilTitre: TextInputLayout
+    private lateinit var tilDescription: TextInputLayout
+    private lateinit var tilCategory: TextInputLayout
+    private lateinit var tilPriority: TextInputLayout
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_edit_task)
 
+        tilTitre = findViewById(R.id.tilTitre)
+        tilDescription = findViewById(R.id.tilDescription)
+// Récupère le repository global depuis l’application pour respecter l’architecture MVP
         repository = (application as TodoApplication).repository
+        // Initialise le Presenter avec la vue et le repository
+        tilCategory = findViewById(R.id.tilCategory)
+        tilPriority = findViewById(R.id.tilPriority)
+
         presenter = AddEditTaskPresenter(this, repository)
 
         titre = findViewById(R.id.titre)
@@ -100,8 +113,42 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
         spinnerPriority.setText(task.priority.name, false)
     }
 
-    override fun afficherErreur(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    override fun afficherErreur(message: String,champ: String) {
+        tilTitre.error = null
+        tilDescription.error = null
+        tilCategory.error = null
+        tilPriority.error = null
+
+        tilTitre.isErrorEnabled = false
+        tilDescription.isErrorEnabled = false
+        tilCategory.isErrorEnabled = false
+        tilPriority.isErrorEnabled = false
+
+        when (champ) {
+            "titre" -> {
+                tilTitre.isErrorEnabled = true
+                tilTitre.error = message
+            }
+
+            "description" -> {
+                tilDescription.isErrorEnabled = true
+                tilDescription.error = message
+            }
+
+            "categorie" -> {
+                tilCategory.isErrorEnabled = true
+                tilCategory.error = message
+            }
+
+            "priorite" -> {
+                tilPriority.isErrorEnabled = true
+                tilPriority.error = message
+            }
+
+            "general" -> {
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     override fun fermer() {

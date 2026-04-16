@@ -1,4 +1,7 @@
 package com.example.myapplication.adapter
+// Code généré à l’aide de ChatGPT
+// Description : aide à la compréhension d’un RecyclerView Adapter pour afficher les tâches
+
 
 import android.annotation.SuppressLint
 import android.graphics.Paint
@@ -31,7 +34,8 @@ Met à jour la liste des tâches et rafraîchit l'affichage
         notifyDataSetChanged()
     }
 /*
-* le ViewHolder pour chaque item Task */
+ le ViewHolder pour chaque item Task
+ */
     class TaskViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val title: TextView = view.findViewById(R.id.taskText)
         val check: CheckBox = view.findViewById(R.id.taskCheck)
@@ -89,7 +93,8 @@ Met à jour la liste des tâches et rafraîchit l'affichage
         }
     }
 /*
-* retourne la tâche à la position donnée */
+ retourne la tâche à la position donnée
+*/
     fun getTaskAt(position: Int): Task {
         return tasks[position]
     }

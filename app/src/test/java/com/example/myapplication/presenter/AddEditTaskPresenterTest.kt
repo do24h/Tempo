@@ -1,4 +1,7 @@
 package com.example.myapplication.presenter
+// Code généré à l’aide de ChatGPT
+// Description : aide a la création de tests unitaires pour AddEditTaskPresenter avec FakeRepository et FakeView (validation de la logique MVP)
+
 
 import com.example.myapplication.contract.AddEditTaskContract
 import com.example.myapplication.model.Category
@@ -129,7 +132,7 @@ class AddEditTaskPresenterTest {
         var taskAffiche: Task? = null
 
         override fun fermer() { fermerAppele = true }
-        override fun afficherErreur(message: String) { erreurAffichee = message }
+        override fun afficherErreur(message: String?, string: String) { erreurAffichee = message }
         override fun afficherTask(task: Task) { taskAffiche = task }
     }
 

@@ -1,4 +1,6 @@
 package com.example.myapplication.presenter
+// Code généré à l’aide de ChatGPT
+// Description : Aide a la création de tests unitaires pour TaskListPresenter avec FakeRepository et FakeView (tests de logique MVP : affichage, suppression, filtrage et changement de statut)
 
 import com.example.myapplication.contract.TaskListContract
 import com.example.myapplication.model.Category

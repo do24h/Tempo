@@ -9,7 +9,7 @@ import com.example.myapplication.model.Task
 class TaskListContract {
 
     interface View {
-        //affichage de liste des tâches
+        //Affichage de liste des tâches
         fun afficherTaches(tasks: List<Task>)
     }
 

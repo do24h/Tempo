@@ -19,14 +19,30 @@ class AddEditTaskPresenter(
         taskId: String?,
         titre: String,
         description: String,
-        categorie: Category,
-        priorite: Priority
+        categorie: Category?,
+        priorite: Priority?
     ) {
-        if (titre.isBlank()) {
-            view.afficherErreur("Le titre ne peut pas être vide")
+//verifie si le titre est vide
+    if (titre.isBlank()) {
+            view.afficherErreur("Le titre ne peut pas être vide","titre")
             return
         }
+    //verifie si la description est vide
+    if (description.isBlank()) {
+        view.afficherErreur("La description ne peut pas être vide","description")
+        return
+    }
+    //verifie si la categorie est vide
+    if (categorie == null) {
+        view.afficherErreur("Veuillez sélectionner une catégorie", "categorie")
+        return
+    }
+    //verifie si la priorite est vide
 
+    if (priorite == null) {
+        view.afficherErreur("Veuillez sélectionner une priorité", "priorite")
+        return
+    }
         if (taskId == null) {
             //création d'une nouvelle tâche
             val task = Task(
@@ -46,7 +62,7 @@ class AddEditTaskPresenter(
     val existing = repository.getAll().find { it.id == taskId }
 
     if (existing == null) {
-        view.afficherErreur("Tâche introuvable")
+        view.afficherErreur("Tâche introuvable","general")
         return
     }
 
@@ -65,7 +81,7 @@ class AddEditTaskPresenter(
         if (task != null) {
             view.afficherTask(task)
         } else {
-            view.afficherErreur("Tâche introuvable")
+            view.afficherErreur("Tâche introuvable","general")
         }
     }
 }

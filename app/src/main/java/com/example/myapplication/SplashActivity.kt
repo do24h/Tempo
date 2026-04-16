@@ -1,4 +1,7 @@
 package com.example.myapplication
+// Code généré à l’aide de ChatGPT
+// Description : aide à la création d’un écran Splash avec délai et navigation vers MainActivity
+
 
 import android.annotation.SuppressLint
 import android.content.Intent
