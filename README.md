@@ -13,11 +13,19 @@ Tempo est une application Android native qui permet d’organiser ses tâches qu
 
 Kotlin, vues Android en XML, Material Components, architecture MVP et stockage local avec SharedPreferences. Les tests utilisent JUnit et Espresso.
 
-## Lancer le projet
+## Installation et lancement
 
-1. Ouvrir la racine du dépôt dans Android Studio.
-2. Synchroniser Gradle avec le JDK 21 et le SDK de compilation Android 36.1.
-3. Sélectionner un émulateur ou un appareil Android compatible (Android 7.0 ou plus récent), puis cliquer sur **Run**.
+1. Cloner le dépôt avec un compte GitHub autorisé à y accéder.
+
+   ```bash
+   git clone https://github.com/do24h/Tempo.git
+   cd Tempo
+   ```
+
+2. Ouvrir le dossier `Tempo` dans **Android Studio**. Installer le SDK Android 36.1, sélectionner le JDK 21 pour Gradle, puis synchroniser le projet.
+3. Sélectionner un émulateur ou un appareil sous **Android 7.0 ou plus récent**, puis cliquer sur **Run**.
+
+Les tâches sont enregistrées sur l’appareil avec SharedPreferences. Aucune base MySQL ni aucun serveur à configurer.
 
 ## Vérification
 
