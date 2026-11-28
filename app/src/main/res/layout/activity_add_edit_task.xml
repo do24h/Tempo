@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/gray_dark"
-    android:padding="16dp">
+    android:background="@color/tempo_background"
+    android:fillViewport="true"
+    android:padding="@dimen/form_margin">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        app:cardBackgroundColor="@color/black"
+        app:cardBackgroundColor="@color/white"
         app:cardCornerRadius="28dp"
-        app:cardElevation="10dp">
+        app:cardElevation="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -23,15 +24,16 @@
 
             <!-- TITRE -->
             <TextView
+                android:id="@+id/formTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/add_task"
                 android:textSize="22sp"
                 android:textStyle="bold"
-                android:textAllCaps="true"
-                android:gravity="center"
-                android:layout_marginBottom="32dp"
-                android:textColor="@color/red_error"
+                android:textAllCaps="false"
+                android:gravity="start"
+                android:layout_marginBottom="24dp"
+                android:textColor="@color/tempo_ink"
                 android:letterSpacing="0.05"/>
 
             <!-- TITRE INPUT -->
@@ -42,15 +44,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:hint="@string/hint_titre"
-                app:boxStrokeColor="@color/red_light"
-                app:hintTextColor="@color/red_light">
+                app:boxStrokeColor="@color/tempo_muted"
+                app:hintTextColor="@color/tempo_muted">
 
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/titre"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tempo_ink"
                     android:inputType="textCapSentences" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -63,15 +65,15 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:hint="@string/hint_description"
-                app:boxStrokeColor="@color/red_light"
-                app:hintTextColor="@color/red_light">
+                app:boxStrokeColor="@color/tempo_muted"
+                app:hintTextColor="@color/tempo_muted">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/description"
                     android:layout_width="match_parent"
                     android:layout_height="110dp"
                     android:gravity="top"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tempo_ink"
                     android:inputType="textMultiLine" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -84,14 +86,14 @@
                 android:layout_marginBottom="16dp"
                 android:hint="@string/label_categorie"
                 app:endIconMode="dropdown_menu"
-                app:boxStrokeColor="@color/red_light"
-                app:hintTextColor="@color/red_light">
+                app:boxStrokeColor="@color/tempo_muted"
+                app:hintTextColor="@color/tempo_muted">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerCategory"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tempo_ink"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -101,17 +103,17 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
+                android:layout_marginBottom="24dp"
                 android:hint="@string/label_priorite"
                 app:endIconMode="dropdown_menu"
-                app:boxStrokeColor="@color/red_light"
-                app:hintTextColor="@color/red_light">
+                app:boxStrokeColor="@color/tempo_muted"
+                app:hintTextColor="@color/tempo_muted">
 
                 <AutoCompleteTextView
                     android:id="@+id/spinnerPriority"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tempo_ink"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
@@ -128,7 +130,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_cancel"
-                    android:textColor="@color/white"
+                    android:textColor="@color/tempo_ink"
                     android:textStyle="bold" />
 
                 <View
@@ -141,7 +143,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_save"
-                    android:backgroundTint="@color/red_error"
+                    android:backgroundTint="@color/tempo_accent"
                     android:textColor="@color/white"
                     android:textStyle="bold"
                     android:paddingHorizontal="24dp"/>
@@ -149,4 +151,4 @@
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-</FrameLayout>
+</ScrollView>

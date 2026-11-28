@@ -5,8 +5,11 @@ import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.myapplication.R
 import com.example.myapplication.app.TodoApplication
 import com.example.myapplication.contract.AddEditTaskContract
@@ -38,6 +41,17 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_edit_task)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val safeArea = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            val margin = resources.getDimensionPixelSize(R.dimen.form_margin)
+            view.setPadding(
+                safeArea.left + margin, safeArea.top + margin,
+                safeArea.right + margin, safeArea.bottom + margin
+            )
+            insets
+        }
 
         tilTitre = findViewById(R.id.tilTitre)
         tilDescription = findViewById(R.id.tilDescription)
@@ -59,7 +73,7 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
         val adapterCategory = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
-            Category.values().map { it.name }
+            Category.entries.map { getString(it.label) }
         )
         spinnerCategory.setAdapter(adapterCategory)
 
@@ -67,30 +81,22 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
         val adapterPriority = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
-            Priority.values().map { it.name }
+            Priority.entries.map { getString(it.label) }
         )
         spinnerPriority.setAdapter(adapterPriority)
 
         taskId = intent.getStringExtra("taskId")
         taskId?.let {
+            findViewById<TextView>(R.id.formTitle).setText(R.string.edit_task)
             presenter.chargerTask(it)
         }
 
         btnSave.setOnClickListener {
-            val selectedCategory = Category.values()
-                .find { it.name == spinnerCategory.text.toString() }
+            val selectedCategory = Category.entries
+                .find { getString(it.label) == spinnerCategory.text.toString() }
 
-            val selectedPriority = Priority.values()
-                .find { it.name == spinnerPriority.text.toString() }
-
-            if (selectedCategory == null || selectedPriority == null) {
-                Toast.makeText(
-                    this,
-                    "Veuillez sélectionner une catégorie et une priorité",
-                    Toast.LENGTH_SHORT
-                ).show()
-                return@setOnClickListener
-            }
+            val selectedPriority = Priority.entries
+                .find { getString(it.label) == spinnerPriority.text.toString() }
             presenter.sauvegarder(
                 taskId,
                 titre.text.toString(),
@@ -109,8 +115,8 @@ class AddEditTaskActivity : AppCompatActivity(), AddEditTaskContract.View {
     override fun afficherTask(task: Task) {
         titre.setText(task.title)
         description.setText(task.description)
-        spinnerCategory.setText(task.category.name, false)
-        spinnerPriority.setText(task.priority.name, false)
+        spinnerCategory.setText(getString(task.category.label), false)
+        spinnerPriority.setText(getString(task.priority.label), false)
     }
 
     override fun afficherErreur(message: String,champ: String) {

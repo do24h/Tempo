@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.ToDoApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#E57373</item>
-        <item name="colorOutline">#E57373</item>
-        <item name="colorOnSurface">#FFFFFF</item>
-        <item name="colorSurface">#0B0B0B</item>
-        <item name="android:textColorPrimary">#FFFFFF</item>
+    <style name="Theme.ToDoApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/tempo_accent</item>
+        <item name="colorOutline">@color/tempo_accent</item>
+        <item name="colorOnSurface">@color/tempo_ink</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:textColorPrimary">@color/tempo_ink</item>
 
-        <item name="colorOutlineVariant">#E57373</item>
+        <item name="colorOutlineVariant">@color/tempo_accent</item>
     </style>
 
     <style name="ShapeAppearance.Overlay.Rounded" parent="">
         <item name="cornerSize">15dp</item>
         <item name="cornerFamily">rounded</item>
     </style>
-    <style name="Theme.ToDoApp.Splash" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+    <style name="Theme.ToDoApp.Splash" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tempo_accent</item>
     </style>
 </resources>

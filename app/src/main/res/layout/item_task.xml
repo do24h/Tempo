@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
+    android:layout_marginHorizontal="24dp"
+    android:layout_marginVertical="5dp"
     app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
-    app:cardBackgroundColor="@color/black"
-    app:strokeColor="@color/red_error"
+    app:cardBackgroundColor="@color/white"
+    app:strokeColor="@color/tempo_border"
     app:strokeWidth="1.5dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -18,10 +18,10 @@
 
         <CheckBox
             android:id="@+id/taskCheck"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:contentDescription="@string/app_name"
-            app:buttonTint="@color/red_error"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/desc_check_task"
+            app:buttonTint="@color/tempo_accent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:text="@string/task_default_title"
-            android:textColor="@color/white"
+            android:textColor="@color/tempo_ink"
             android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/layoutDelete"
@@ -45,13 +45,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="@string/category_personal"
-            android:textColor="@color/text_hint"
+            android:textColor="@color/tempo_muted"
             android:textSize="11sp"
             android:textAllCaps="true"
             android:letterSpacing="0.05"
-            android:drawablePadding="6dp"
-            app:drawableStartCompat="@android:drawable/ic_menu_myplaces"
-            app:drawableTint="@color/red_error"
+
+
+
             app:layout_constraintStart_toStartOf="@id/taskText"
             app:layout_constraintTop_toBottomOf="@id/taskText" />
 
@@ -69,10 +69,10 @@
 
             <ImageButton
                 android:id="@+id/btnDelete"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:scaleType="fitCenter"
+                android:scaleType="centerInside"
                 android:src="@android:drawable/ic_menu_delete"
                 android:contentDescription="@string/desc_delete_icon"
                 app:tint="@color/red_error" />

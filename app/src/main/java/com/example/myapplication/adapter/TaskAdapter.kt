@@ -59,7 +59,11 @@ Met à jour la liste des tâches et rafraîchit l'affichage
 
         holder.title.text = task.title
         holder.check.isChecked = task.isDone
-        holder.category.text = "Catégorie: ${task.category.name}"
+        val context = holder.itemView.context
+        holder.category.text = context.getString(
+            R.string.task_metadata, context.getString(task.category.label),
+            context.getString(task.priority.label)
+        )
 
         // indicateur de priorité couleur
         when (task.priority) {

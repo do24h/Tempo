@@ -132,7 +132,7 @@ class AddEditTaskPresenterTest {
         var taskAffiche: Task? = null
 
         override fun fermer() { fermerAppele = true }
-        override fun afficherErreur(message: String?, string: String) { erreurAffichee = message }
+        override fun afficherErreur(message: String, champ: String) { erreurAffichee = message }
         override fun afficherTask(task: Task) { taskAffiche = task }
     }
 

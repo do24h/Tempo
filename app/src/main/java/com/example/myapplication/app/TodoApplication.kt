@@ -9,7 +9,7 @@ il fornit un acces global au TaskRepository
 */
 class TodoApplication : Application(){
 //Repository global  gérer les tâches
-    val repository: TaskRepositoryInterface by lazy { TaskRepository() }
+    val repository: TaskRepositoryInterface by lazy { TaskRepository(getSharedPreferences("tempo_tasks", MODE_PRIVATE)) }
 
     companion object {
         //Instance de l'application

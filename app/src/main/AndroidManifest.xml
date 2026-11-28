@@ -4,9 +4,9 @@
     <application
         android:name=".app.TodoApplication"
         android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:icon="@drawable/ic_tempo"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:roundIcon="@drawable/ic_tempo"
         android:supportsRtl="true"
         android:theme="@style/Theme.ToDoApp">
 

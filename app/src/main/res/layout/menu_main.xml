@@ -6,7 +6,7 @@
     android:scrollbars="none"
     android:clipToPadding="false"
     android:paddingHorizontal="24dp"
-    android:background="@color/black">
+    android:background="@color/tempo_background">
 
     <com.google.android.material.chip.ChipGroup
         android:layout_width="wrap_content"
@@ -22,12 +22,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/filter_all"
-            android:checked="true"
+
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="@color/red_error"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="@color/red_light" />
+            app:rippleColor="@color/tempo_tint" />
 
 
         <!-- CATEGORIES -->
@@ -39,9 +39,9 @@
             android:text="@string/filter_work"
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="#FF0000"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="#FF0000" />
+            app:rippleColor="@color/tempo_tint" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/filter_personal"
@@ -51,9 +51,9 @@
             android:text="@string/filter_personal"
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="@color/red_error"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="@color/red_light" />
+            app:rippleColor="@color/tempo_tint" />
 
 
         <com.google.android.material.chip.Chip
@@ -64,34 +64,45 @@
             android:text="@string/filter_school"
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="@color/red_error"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="@color/red_light" />
+            app:rippleColor="@color/tempo_tint" />
 
-        <!-- STATUS -->
+        <com.google.android.material.chip.Chip
+            android:id="@+id/filter_other"
+            style="@style/Widget.MaterialComponents.Chip.Choice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/filter_other"
+            android:textColor="@drawable/chip_text_color"
+            app:chipBackgroundColor="@drawable/chip_background_black_selector"
+            app:chipStrokeColor="@color/tempo_border"
+            app:chipStrokeWidth="1dp"
+            app:rippleColor="@color/tempo_tint" />
+
         <com.google.android.material.chip.Chip
             android:id="@+id/filter_done"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Complétées"
+            android:text="@string/filter_done"
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="@color/red_error"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="@color/red_light" />
+            app:rippleColor="@color/tempo_tint" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/filter_todo"
             style="@style/Widget.MaterialComponents.Chip.Choice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="À faire"
+            android:text="@string/filter_todo"
             android:textColor="@drawable/chip_text_color"
             app:chipBackgroundColor="@drawable/chip_background_black_selector"
-            app:chipStrokeColor="@color/red_error"
+            app:chipStrokeColor="@color/tempo_border"
             app:chipStrokeWidth="1dp"
-            app:rippleColor="@color/red_light" />
+            app:rippleColor="@color/tempo_tint" />
 
     </com.google.android.material.chip.ChipGroup>
 </HorizontalScrollView>

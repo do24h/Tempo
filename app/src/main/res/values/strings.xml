@@ -1,6 +1,7 @@
 <resources>
-    <string name="app_name">ToDoApp</string>
-    <string name="add_task">Nouvelle Tâche</string>
+    <dimen name="form_margin">16dp</dimen>
+    <string name="app_name">Tempo</string>
+    <string name="add_task">Nouvelle tâche</string>
     <string name="hint_titre">Titre</string>
     <string name="hint_description">Description</string>
     <string name="label_categorie">Catégorie</string>
@@ -11,9 +12,22 @@
     <string name="filter_work">Travail</string>
     <string name="filter_personal">Personnel</string>
     <string name="filter_school">École</string>
+    <string name="filter_other">Autre</string>
+    <string name="filter_done">Terminées</string>
+    <string name="filter_todo">À faire</string>
     <string name="task_default_title">Ma tâche</string>
     <string name="category_personal">Personnel</string>
     <string name="action_delete">Supprimer</string>
     <string name="desc_delete_icon">Supprimer la tâche</string>
     <string name="desc_check_task">Cocher la tâche</string>
+    <string name="task_dashboard_title">Mes tâches</string>
+    <string name="tasks_empty_title">Aucune tâche à afficher</string>
+    <string name="tasks_empty_first">Appuie sur + pour ajouter ta première tâche.</string>
+    <string name="tasks_empty_filtered">Essaie de modifier les filtres.</string>
+    <string name="task_metadata">%1$s · Priorité %2$s</string>
+    <string name="priority_high_label">haute</string>
+    <string name="priority_medium_label">moyenne</string>
+    <string name="priority_low_label">basse</string>
+    <string name="edit_task">Modifier la tâche</string>
+    <string name="splash_tagline">Mes tâches, à mon rythme</string>
 </resources>

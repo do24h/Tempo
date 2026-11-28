@@ -2,14 +2,23 @@ package com.example.myapplication
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.action.ViewActions.scrollTo
 import androidx.test.espresso.action.ViewActions.typeText
 import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.myapplication.model.TaskRepository
+import org.hamcrest.CoreMatchers.allOf
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -23,35 +32,54 @@ class TaskE2ETest {
     @Test
     fun testCreerTacheEtVerifierPresence() {
         //verification que  l'utilisateur  peut cree une tache et apparait dans la liste
-        onView(withId(R.id.fab)).perform(click())
-        onView(withId(R.id.titre)).perform(typeText("Acheter du lait"), closeSoftKeyboard())
-        onView(withId(R.id.description)).perform(typeText("2% de matières grasses"), closeSoftKeyboard())
-        onView(withId(R.id.btnSave)).perform(click())
-        onView(withText("Acheter du lait")).check(matches(isDisplayed()))
+        val title = "Tâche Tempo ${System.nanoTime()}"
+        createTask(title)
+        onView(withText(title)).check(matches(isDisplayed()))
+        activityRule.scenario.onActivity { activity ->
+            val saved = TaskRepository(activity.getSharedPreferences("tempo_tasks", 0))
+            val task = saved.getAll().single { it.title == title }
+            assertTrue(task.description.isNotBlank())
+            (activity.application as com.example.myapplication.app.TodoApplication)
+                .repository.delete(task)
+        }
     }
 
     @Test
     fun testEchecSauvegardeSiTitreVide() {
         //verification que  l'utilisateur  ne peut pas creer une tache sans titre
         onView(withId(R.id.fab)).perform(click())
-        onView(withId(R.id.btnSave)).perform(click())
+        onView(withId(R.id.btnSave)).perform(scrollTo(), click())
         onView(withText("Le titre ne peut pas être vide"))
             .check(matches(isDisplayed()))
     }
     @Test
     fun testParcoursComplet() {
-        //verfication que l'utilisateur peut creer une tache, la cocher, la supprimer
+        val title = "Parcours Tempo ${System.nanoTime()}"
+        val edited = "$title modifié"
+        createTask(title)
+        onView(withText(title)).perform(click())
+        onView(withId(R.id.titre)).perform(replaceText(edited), closeSoftKeyboard())
+        onView(withId(R.id.btnSave)).perform(scrollTo(), click())
+        onView(withText(edited)).check(matches(isDisplayed()))
+        onView(withText(edited)).perform(longClick())
+        onView(withText("Oui")).perform(click())
+        onView(withText(edited)).check(doesNotExist())
+    }
+
+    private fun createTask(title: String) {
         onView(withId(R.id.fab)).perform(click())
+        onView(withId(R.id.titre)).perform(replaceText(title))
+        onView(withId(R.id.description)).perform(typeText("Test Tempo"), closeSoftKeyboard())
+        selectDropdownOption(R.id.tilCategory, R.string.filter_personal)
+        selectDropdownOption(R.id.tilPriority, R.string.priority_high_label)
+        onView(withId(R.id.btnSave)).perform(scrollTo(), click())
+    }
 
-        onView(withId(R.id.titre)).perform(typeText("Test"), closeSoftKeyboard())
-        onView(withId(R.id.btnSave)).perform(click())
-
-        onView(withText("Test")).check(matches(isDisplayed()))
-
-        // cocher tâche
-        onView(withId(R.id.taskCheck)).perform(click())
-
-        // supprimer
-        onView(withId(R.id.btnDelete)).perform(click())
+    private fun selectDropdownOption(containerId: Int, labelId: Int) {
+        onView(allOf(
+            withId(com.google.android.material.R.id.text_input_end_icon),
+            isDescendantOfA(withId(containerId))
+        )).perform(scrollTo(), click())
+        onView(withText(labelId)).inRoot(isPlatformPopup()).perform(click())
     }
 }

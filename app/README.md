@@ -1,10 +1,10 @@
-# ToDoApp – Gestionnaire de Tâches Android (MVP)
+# Tempo – Gestionnaire de Tâches Android (MVP)
 
 ## Description
 
-ToDoApp est une application Android native développée en Kotlin permettant une gestion efficace des tâches quotidiennes. L'application met l'accent sur l'organisation par catégories et niveaux de priorité, tout en offrant une interface fluide et moderne.
+Tempo est une application Android native développée en Kotlin permettant une gestion efficace des tâches quotidiennes. L'application met l'accent sur l'organisation par catégories et niveaux de priorité, tout en offrant une interface fluide et moderne.
 
-Le projet respecte rigoureusement l'architecture **MVP (Modèle-Vue-Présentateur)** et utilise un dépôt de données en mémoire (In-Memory Repository).
+Le projet respecte rigoureusement l'architecture **MVP (Modèle-Vue-Présentateur)** et utilise un stockage local sur le téléphone.
 
 ---
 
@@ -12,7 +12,7 @@ Le projet respecte rigoureusement l'architecture **MVP (Modèle-Vue-Présentateu
 
 - Créer, modifier et supprimer des tâches
 - Marquer une tâche comme complétée ou à faire
-- Filtrer les tâches par catégorie (WORK, PERSONAL, SCHOOL)
+- Filtrer les tâches par catégorie (Travail, Personnel, École, Autre)
 - Filtrer les tâches par statut (complétée / à faire)
 - Affichage visuel de la priorité (couleur : Haute = rouge, Moyenne = orange, Basse = vert)
 - Interface simple avec RecyclerView et boutons de filtre
@@ -23,7 +23,7 @@ Le projet respecte rigoureusement l'architecture **MVP (Modèle-Vue-Présentateu
 
 ## Organisation & UI
 
-- **Filtrage :** Trier par catégorie (WORK, PERSONAL, SCHOOL) ou par statut (Complétée / À faire)
+- **Filtrage :** Trier par catégorie (Travail, Personnel, École, Autre) ou par statut (Complétée / À faire)
 - **Interface :** Utilisation d'un RecyclerView, de boutons de filtre (Chips) et d'un Floating Action Button (FAB)
 - **Gestuelle :** Suppression d'une tâche par Swipe (glissement) ou par appui long
 
@@ -71,7 +71,7 @@ app/src/main/java/com/example/myapplication/
 ### Prérequis
 
 - Android Studio
-- SDK Android 33+
+- SDK Android 36.1 pour compiler
 - Kotlin 1.8+
 
 ### Étapes

@@ -19,7 +19,13 @@
     <color name="text_secondary">#5F6368</color>
 
     <color name="priority_high">#C62828</color>
-    <color name="priority_medium">#FFA500</color>
+    <color name="priority_medium">#8B5104</color>
     <color name="priority_low">#2E7D32</color>
     <color name="text_hint">#BDBDBD</color>
+    <color name="tempo_background">#F5F6FC</color>
+    <color name="tempo_accent">#4F3DA5</color>
+    <color name="tempo_tint">#EAE5FD</color>
+    <color name="tempo_ink">#20183A</color>
+    <color name="tempo_muted">#605873</color>
+    <color name="tempo_border">#DCD7E9</color>
 </resources>
