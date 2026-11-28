@@ -81,16 +81,3 @@ app/src/main/java/com/example/myapplication/
 2.Ouvrir Android Studio et sélectionner le dossier du projet
 3.Laisser Gradle télécharger les dépendances nécessaires
 4.Sélectionner un appareil (ex: Pixel 4) et cliquer sur Run (Shift + F10)
-
-### Utilisattion de l'intelligence artificielle (IA)
-
-Pour ce projet, j'ai utilisé des outils d'IA générative ainsi que des ressources pédagogiques en ligne pour mieux comprendre certains concepts et corriger des erreurs.
-###Outils et ressources utilisées
-
-- **ChatGPT (OpenAI)** : pour comprendre certains concepts de Kotlin, l’architecture MVP, et analyser des erreurs rencontrées dans le code.
-- **YouTube et sites éducatifs** : pour consulter des tutoriels sur Kotlin, RecyclerView, et la gestion des événements Android.
-
-### Utilisations de l'IA
-
-- Aide à comprendre la logique de certaines fonctions et classes.
-- Explications sur la gestion des erreurs et la correction de bugs.
